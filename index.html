@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <title>My To List</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="myDIV" class="header">
+    <h2>My To List</h2>
+    <input type="text" id="myInput" placeholder="Title..........">
+    <span onclick="newElement()" class="addBtn">Add</span>
+  </div>
+
+  <ul id="myUL">
+    <li>Hit the gym</li>
+    <li class="checked">Pay bills</li>
+    <li>Meet George</li>
+    <li>Buy Eggs</li>
+    <li>Read books</li>
+    <li>Clean Office</li>
+  </ul>
+
+  <!-- put script at end so DOM exists, or use DOMContentLoaded inside script -->
+  <script src="index.js"></script>
+</body>
+</html>
