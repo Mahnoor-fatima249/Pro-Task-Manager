@@ -1,45 +1,55 @@
-// Task add karne ka function
-function newElement() {
-    let inputValue = document.getElementById("myInput").value;
-    
-    // Spelling aur spaces handle karna
-    if (inputValue.trim() === '') {
-        alert("Pehle kuch likhein toh sahi! 😊");
-        return;
+document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById("myInput");
+    const addBtn = document.getElementById("addBtn");
+    const ul = document.getElementById("myUL");
+
+    // 1. Add Task Function
+    function addTask() {
+        const taskValue = input.value.trim();
+
+        if (taskValue === "") {
+            alert("Please write something first! ✍️");
+            return;
+        }
+
+        // Create LI
+        const li = document.createElement("li");
+        li.textContent = taskValue;
+
+        // Create Close Button
+        const span = document.createElement("SPAN");
+        span.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+        span.className = "close";
+        
+        li.appendChild(span);
+        ul.appendChild(li);
+
+        // Clear input
+        input.value = "";
+
+        // Delete Logic
+        span.onclick = function(e) {
+            e.stopPropagation(); // Prevents marking as done when deleting
+            const div = this.parentElement;
+            div.style.opacity = "0";
+            setTimeout(() => div.remove(), 300);
+        };
     }
 
-    let li = document.createElement("li");
-    let t = document.createTextNode(inputValue);
-    li.appendChild(t);
-    document.getElementById("myUL").appendChild(li);
-    
-    // Delete Button (Cross) add karna
-    let span = document.createElement("SPAN");
-    span.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-    span.className = "close";
-    li.appendChild(span);
+    // 2. Click Event
+    addBtn.onclick = addTask;
 
-    // Input clear karna
-    document.getElementById("myInput").value = "";
+    // 3. Enter Key Support
+    input.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") {
+            addTask();
+        }
+    });
 
-    // Delete karne ka logic for new items
-    span.onclick = function() {
-        this.parentElement.style.display = "none";
-    }
-}
-
-// Click par "Checked" mark karna
-let list = document.querySelector('ul');
-list.addEventListener('click', function(ev) {
-    if (ev.target.tagName === 'LI') {
-        ev.target.classList.toggle('checked');
-    }
-}, false);
-
-// Pehle se mojood items ke delete buttons ko activate karna
-let close = document.getElementsByClassName("close");
-for (let i = 0; i < close.length; i++) {
-    close[i].onclick = function() {
-        this.parentElement.style.display = "none";
-    }
-}
+    // 4. Toggle Checked State
+    ul.addEventListener('click', (ev) => {
+        if (ev.target.tagName === 'LI') {
+            ev.target.classList.toggle('checked');
+        }
+    }, false);
+});
