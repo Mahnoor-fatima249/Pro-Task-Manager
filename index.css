@@ -6,107 +6,119 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background: #f4f7f6; /* Light grey/blue professional background */
+    background: #f0f2f5;
     display: flex;
     justify-content: center;
-    padding-top: 50px;
+    padding-top: 80px;
+    color: #2d3436;
 }
 
 .todo-container {
     background: #fff;
-    width: 100%;
+    width: 95%;
     max-width: 450px;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
     overflow: hidden;
 }
 
 .header {
-    background: #2d3436; /* Dark professional header */
-    padding: 30px;
+    background: #1e272e;
+    padding: 40px 30px;
     color: white;
     text-align: center;
 }
 
 .header h2 {
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     letter-spacing: 1px;
 }
 
 .input-group {
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
 
 input {
     flex: 1;
-    padding: 12px 15px;
-    border-radius: 10px;
+    padding: 14px 18px;
+    border-radius: 12px;
     border: none;
     outline: none;
-    font-size: 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 2px #00b894;
 }
 
 .addBtn {
-    padding: 12px 20px;
-    background: #00b894; /* Professional Green */
+    padding: 14px 24px;
+    background: #00b894;
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .addBtn:hover {
     background: #55efc4;
-    color: #2d3436;
+    transform: translateY(-2px);
 }
 
-/* List Items Styling */
 ul {
     list-style-type: none;
 }
 
 ul li {
-    padding: 15px 20px;
-    border-bottom: 1px solid #eee;
-    font-size: 15px;
+    padding: 18px 25px;
+    border-bottom: 1px solid #f1f2f6;
+    font-size: 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: 0.2s;
+    transition: 0.3s;
     cursor: pointer;
-    position: relative;
 }
 
 ul li:hover {
     background: #f9f9f9;
 }
 
-/* Checked Style */
 ul li.checked {
-    color: #b2bec3;
+    color: #95a5a6;
     text-decoration: line-through;
-    background: #fdfdfd;
+    background: #fcfcfc;
 }
 
 ul li.checked::before {
     content: '✓';
-    margin-right: 10px;
+    margin-right: 15px;
     color: #00b894;
+    font-weight: bold;
 }
 
-/* Close Button (Delete) */
 .close {
-    color: #fab1a0;
+    color: #ff7675;
     font-size: 18px;
-    transition: 0.3s;
     padding: 5px;
+    border-radius: 8px;
+    transition: 0.3s;
 }
 
 .close:hover {
+    background: #fff5f5;
     color: #d63031;
-    transform: scale(1.2);
+    transform: scale(1.1);
 }
